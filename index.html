@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RCT Quick Screening Checklist</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; line-height: 1.6; }
+    label { display: block; margin: 10px 0; cursor: pointer; }
+    #result { margin-top: 20px; padding: 12px; border-radius: 8px; background: #f3f4f6; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>RCT Quick Screening Checklist</h2>
+  <label><input type="checkbox" class="c" /> Human participants</label>
+  <label><input type="checkbox" class="c" /> Intervention vs. control / comparator</label>
+  <label><input type="checkbox" class="c" /> Random allocation mentioned</label>
+  <label><input type="checkbox" class="c" /> NOT a review, protocol, or animal study</label>
+  <div id="result">Checked: 0 / 4</div>
+  <script>
+    const boxes = document.querySelectorAll('.c');
+    const result = document.getElementById('result');
+    boxes.forEach(b => b.addEventListener('change', () => {
+      const count = document.querySelectorAll('.c:checked').length;
+      result.textContent = count === 4 ? 'Checked: 4 / 4 — Likely RCT ✅' : `Checked: ${count} / 4`;
+    }));
+  </script>
+</body>
+</html>
